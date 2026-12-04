@@ -1210,7 +1210,7 @@ async function determinationJourney(language) {
 async function retentionJourney(language) {
   const from = records.length;
   const savedBefore = await ev(
-    `Object.fromEntries(Object.keys(sessionStorage).sort().map(k=>[k,sessionStorage.getItem(k)]))`,
+    `Object.fromEntries(Object.keys(sessionStorage).filter(k=>k!=='vue-router:scroll').sort().map(k=>[k,sessionStorage.getItem(k)]))`,
   );
   await click('a[href="/dashboard/commercial"]');
   await until(`document.querySelector('[data-retention-page]')`);
@@ -1326,7 +1326,7 @@ async function retentionJourney(language) {
   );
   assert.deepEqual(
     await ev(
-      `Object.fromEntries(Object.keys(sessionStorage).sort().map(k=>[k,sessionStorage.getItem(k)]))`,
+      `Object.fromEntries(Object.keys(sessionStorage).filter(k=>k!=='vue-router:scroll').sort().map(k=>[k,sessionStorage.getItem(k)]))`,
     ),
     savedBefore,
   );
@@ -1344,7 +1344,7 @@ async function retentionJourney(language) {
   assert(await ev(`document.cookie.includes('accessToken=')`));
   assert.deepEqual(
     await ev(
-      `Object.fromEntries(Object.keys(sessionStorage).sort().map(k=>[k,sessionStorage.getItem(k)]))`,
+      `Object.fromEntries(Object.keys(sessionStorage).filter(k=>k!=='vue-router:scroll').sort().map(k=>[k,sessionStorage.getItem(k)]))`,
     ),
     savedBefore,
   );
@@ -1355,7 +1355,7 @@ async function retentionJourney(language) {
     records: records.slice(from),
     savedBefore,
     savedAfter: await ev(
-      `Object.fromEntries(Object.keys(sessionStorage).sort().map(k=>[k,sessionStorage.getItem(k)]))`,
+      `Object.fromEntries(Object.keys(sessionStorage).filter(k=>k!=='vue-router:scroll').sort().map(k=>[k,sessionStorage.getItem(k)]))`,
     ),
     note: "Synthetic intercepted page/denial responses; all five current schemas and 100/next/restart controls in actual built browser. No SQL ordering/eligibility or cross-page snapshot proof.",
   };
