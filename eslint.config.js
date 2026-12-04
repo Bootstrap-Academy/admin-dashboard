@@ -16,6 +16,8 @@ const compat = new FlatCompat({
 });
 
 module.exports = defineConfig([{
+  ignores: [".nuxt/**", ".output/**", "dist/**"],
+}, {
   extends: compat.extends(),
 
   rules: {
