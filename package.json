@@ -28,6 +28,6 @@
 		"dompurify": "^3.5.0",
 		"jwt-decode": "^4.0.0",
 		"markdown-it": "^14.3.3",
-		"vue-chartjs": "^5.3.4"
+		"vue-chartjs": "^5.3.7"
 	}
 }
