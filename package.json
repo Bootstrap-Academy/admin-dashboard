@@ -12,7 +12,7 @@
 		"test": "node --test tests/*.test.mjs"
 	},
 	"devDependencies": {
-		"autoprefixer": "^10.6.1",
+		"autoprefixer": "^10.7.1",
 		"eslint": "^9.39.5",
 		"eslint-plugin-vue": "^10.11.1",
 		"nuxt": "4.7.0",
